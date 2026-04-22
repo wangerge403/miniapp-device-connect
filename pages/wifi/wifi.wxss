@@ -1,0 +1,224 @@
+/* pages/wifi/wifi.wxss */
+.container {
+  padding: 30rpx;
+}
+
+.action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30rpx;
+}
+
+.btn-scan {
+  background: linear-gradient(135deg, #43e97b, #38f9d7);
+  color: #fff;
+  font-size: 28rpx;
+  border-radius: 40rpx;
+  padding: 16rpx 40rpx;
+  border: none;
+  line-height: 1.4;
+}
+
+.btn-scan.scanning {
+  background: linear-gradient(135deg, #f5576c, #ff6a88);
+}
+
+.wifi-count {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.scan-tip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 0;
+  margin-bottom: 20rpx;
+}
+
+.scan-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: #43e97b;
+  margin-right: 12rpx;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+.scan-text {
+  font-size: 26rpx;
+  color: #43e97b;
+}
+
+.section {
+  margin-bottom: 40rpx;
+}
+
+.section-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 20rpx;
+  padding-left: 10rpx;
+}
+
+.wifi-item {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.wifi-item.connected {
+  border-left: 6rpx solid #43e97b;
+}
+
+.wifi-info {
+  flex: 1;
+}
+
+.wifi-name {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 6rpx;
+}
+
+.wifi-detail {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.wifi-status {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.status-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  margin-right: 8rpx;
+}
+
+.status-connected {
+  background: #43e97b;
+}
+
+.status-text {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.connected-text {
+  color: #43e97b;
+}
+
+/* 信号强度条 */
+.signal-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4rpx;
+  margin-right: 12rpx;
+}
+
+.bar {
+  width: 8rpx;
+  background: #ddd;
+  border-radius: 2rpx;
+}
+
+.bar:nth-child(1) { height: 12rpx; }
+.bar:nth-child(2) { height: 18rpx; }
+.bar:nth-child(3) { height: 24rpx; }
+.bar:nth-child(4) { height: 30rpx; }
+
+.bar.active {
+  background: #43e97b;
+}
+
+.wifi-lock {
+  font-size: 24rpx;
+}
+
+.empty-tip {
+  text-align: center;
+  padding: 60rpx 0;
+  color: #ccc;
+  font-size: 28rpx;
+}
+
+/* 密码弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal-content {
+  width: 600rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 50rpx 40rpx;
+}
+
+.modal-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 40rpx;
+  color: #333;
+}
+
+.modal-input {
+  border: 2rpx solid #e0e0e0;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  font-size: 28rpx;
+  margin-bottom: 40rpx;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 20rpx;
+}
+
+.modal-btn {
+  flex: 1;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  padding: 20rpx 0;
+  border: none;
+  line-height: 1.4;
+}
+
+.modal-btn.cancel {
+  background: #f5f5f5;
+  color: #666;
+}
+
+.modal-btn.confirm {
+  background: linear-gradient(135deg, #43e97b, #38f9d7);
+  color: #fff;
+}

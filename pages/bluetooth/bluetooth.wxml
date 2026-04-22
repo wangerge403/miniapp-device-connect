@@ -1,0 +1,57 @@
+<!--pages/bluetooth/bluetooth.wxml-->
+<view class="container">
+  <!-- 操作栏 -->
+  <view class="action-bar">
+    <button class="btn-scan {{scanning ? 'scanning' : ''}}" bindtap="toggleScan">
+      {{scanning ? '停止扫描' : '开始扫描'}}
+    </button>
+    <text class="device-count">发现 {{devices.length}} 个设备</text>
+  </view>
+
+  <!-- 扫描动画提示 -->
+  <view class="scan-tip" wx:if="{{scanning}}">
+    <view class="scan-dot"></view>
+    <text class="scan-text">正在扫描周围蓝牙设备...</text>
+  </view>
+
+  <!-- 已连接设备 -->
+  <view class="section" wx:if="{{connectedDevice}}">
+    <text class="section-title">已连接设备</text>
+    <view class="device-item connected">
+      <view class="device-info">
+        <text class="device-name">{{connectedDevice.name || '未知设备'}}</text>
+        <text class="device-id">{{connectedDevice.deviceId}}</text>
+      </view>
+      <view class="device-status">
+        <view class="status-dot status-connected"></view>
+        <text class="status-text connected-text">已连接</text>
+      </view>
+      <button class="btn-disconnect" bindtap="disconnect">断开</button>
+    </view>
+  </view>
+
+  <!-- 设备列表 -->
+  <view class="section">
+    <text class="section-title">周围设备</text>
+    <view wx:if="{{devices.length === 0}}" class="empty-tip">
+      <text>{{scanning ? '扫描中...' : '暂未发现设备，请点击开始扫描'}}</text>
+    </view>
+    <view
+      wx:for="{{devices}}"
+      wx:key="deviceId"
+      class="device-item"
+      bindtap="connectDevice"
+      data-device="{{item}}"
+    >
+      <view class="device-info">
+        <text class="device-name">{{item.name || '未知设备'}}</text>
+        <text class="device-id">ID: {{item.deviceId}}</text>
+        <text class="device-rssi">信号强度: {{item.RSSI}} dBm</text>
+      </view>
+      <view class="device-status">
+        <view class="status-dot {{item.connecting ? 'status-connecting' : ''}}"></view>
+        <text class="status-text">{{item.connecting ? '连接中...' : '未连接'}}</text>
+      </view>
+    </view>
+  </view>
+</view>

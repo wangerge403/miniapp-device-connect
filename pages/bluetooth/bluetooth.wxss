@@ -1,0 +1,161 @@
+/* pages/bluetooth/bluetooth.wxss */
+.container {
+  padding: 30rpx;
+}
+
+.action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30rpx;
+}
+
+.btn-scan {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  color: #fff;
+  font-size: 28rpx;
+  border-radius: 40rpx;
+  padding: 16rpx 40rpx;
+  border: none;
+  line-height: 1.4;
+}
+
+.btn-scan.scanning {
+  background: linear-gradient(135deg, #f5576c, #ff6a88);
+}
+
+.device-count {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.scan-tip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 0;
+  margin-bottom: 20rpx;
+}
+
+.scan-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: #4facfe;
+  margin-right: 12rpx;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+.scan-text {
+  font-size: 26rpx;
+  color: #4facfe;
+}
+
+.section {
+  margin-bottom: 40rpx;
+}
+
+.section-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 20rpx;
+  padding-left: 10rpx;
+}
+
+.device-item {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.device-item.connected {
+  border-left: 6rpx solid #43e97b;
+}
+
+.device-info {
+  flex: 1;
+}
+
+.device-name {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 6rpx;
+}
+
+.device-id {
+  display: block;
+  font-size: 22rpx;
+  color: #bbb;
+  margin-bottom: 4rpx;
+  word-break: break-all;
+}
+
+.device-rssi {
+  display: block;
+  font-size: 22rpx;
+  color: #999;
+}
+
+.device-status {
+  display: flex;
+  align-items: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.status-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: #ccc;
+  margin-right: 8rpx;
+}
+
+.status-connected {
+  background: #43e97b;
+}
+
+.status-connecting {
+  background: #ffa726;
+  animation: pulse 0.8s infinite;
+}
+
+.status-text {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.connected-text {
+  color: #43e97b;
+}
+
+.btn-disconnect {
+  background: #f5f5f5;
+  color: #f5576c;
+  font-size: 24rpx;
+  border-radius: 30rpx;
+  padding: 10rpx 24rpx;
+  border: none;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+.empty-tip {
+  text-align: center;
+  padding: 60rpx 0;
+  color: #ccc;
+  font-size: 28rpx;
+}

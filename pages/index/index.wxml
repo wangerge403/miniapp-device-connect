@@ -1,0 +1,33 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">设备连接助手</text>
+    <text class="subtitle">蓝牙 & WiFi 设备管理</text>
+  </view>
+
+  <view class="card-list">
+    <!-- 蓝牙入口 -->
+    <view class="card" bindtap="goToBluetooth">
+      <view class="card-icon bluetooth-icon">
+        <text class="icon-text">蓝</text>
+      </view>
+      <view class="card-info">
+        <text class="card-title">蓝牙设备</text>
+        <text class="card-desc">扫描并连接周围蓝牙设备</text>
+      </view>
+      <text class="card-arrow">›</text>
+    </view>
+
+    <!-- WiFi入口 -->
+    <view class="card" bindtap="goToWifi">
+      <view class="card-icon wifi-icon">
+        <text class="icon-text">WiFi</text>
+      </view>
+      <view class="card-info">
+        <text class="card-title">WiFi网络</text>
+        <text class="card-desc">扫描并连接周围WiFi网络</text>
+      </view>
+      <text class="card-arrow">›</text>
+    </view>
+  </view>
+</view>

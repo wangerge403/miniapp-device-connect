@@ -1,0 +1,82 @@
+<!--pages/wifi/wifi.wxml-->
+<view class="container">
+  <!-- 操作栏 -->
+  <view class="action-bar">
+    <button class="btn-scan {{scanning ? 'scanning' : ''}}" bindtap="toggleScan">
+      {{scanning ? '停止扫描' : '扫描WiFi'}}
+    </button>
+    <text class="wifi-count">发现 {{wifiList.length}} 个网络</text>
+  </view>
+
+  <!-- 扫描提示 -->
+  <view class="scan-tip" wx:if="{{scanning}}">
+    <view class="scan-dot"></view>
+    <text class="scan-text">正在扫描周围WiFi网络...</text>
+  </view>
+
+  <!-- 当前连接的WiFi -->
+  <view class="section" wx:if="{{connectedWifi}}">
+    <text class="section-title">当前连接</text>
+    <view class="wifi-item connected">
+      <view class="wifi-info">
+        <text class="wifi-name">{{connectedWifi.SSID}}</text>
+        <text class="wifi-detail">信号强度: {{connectedWifi.signalStrength}}%</text>
+      </view>
+      <view class="wifi-status">
+        <view class="status-dot status-connected"></view>
+        <text class="status-text connected-text">已连接</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- WiFi列表 -->
+  <view class="section">
+    <text class="section-title">可用网络</text>
+    <view wx:if="{{wifiList.length === 0}}" class="empty-tip">
+      <text>{{scanning ? '扫描中...' : '暂未发现WiFi，请点击扫描'}}</text>
+    </view>
+    <view
+      wx:for="{{wifiList}}"
+      wx:key="BSSID"
+      class="wifi-item"
+      bindtap="onWifiTap"
+      data-wifi="{{item}}"
+    >
+      <view class="wifi-info">
+        <text class="wifi-name">{{item.SSID || '隐藏网络'}}</text>
+        <text class="wifi-detail">
+          信号: {{item.signalStrength}}% | {{item.secure ? '加密' : '开放'}}
+        </text>
+      </view>
+      <view class="wifi-status">
+        <view class="signal-bars">
+          <view class="bar {{item.signalStrength > 0 ? 'active' : ''}}"></view>
+          <view class="bar {{item.signalStrength > 25 ? 'active' : ''}}"></view>
+          <view class="bar {{item.signalStrength > 50 ? 'active' : ''}}"></view>
+          <view class="bar {{item.signalStrength > 75 ? 'active' : ''}}"></view>
+        </view>
+        <text class="wifi-lock" wx:if="{{item.secure}}">🔒</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 密码输入弹窗 -->
+<view class="modal-mask" wx:if="{{showPasswordModal}}" bindtap="closeModal">
+  <view class="modal-content" catchtap="">
+    <text class="modal-title">连接到 {{selectedWifi.SSID}}</text>
+    <input
+      class="modal-input"
+      type="text"
+      password="{{true}}"
+      placeholder="请输入WiFi密码"
+      value="{{password}}"
+      bindinput="onPasswordInput"
+      focus="{{showPasswordModal}}"
+    />
+    <view class="modal-buttons">
+      <button class="modal-btn cancel" bindtap="closeModal">取消</button>
+      <button class="modal-btn confirm" bindtap="connectWifi">连接</button>
+    </view>
+  </view>
+</view>
